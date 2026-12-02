@@ -72,9 +72,16 @@
   }
 
   const requestType = document.getElementById("request-type");
-  const assessmentRequested = new URLSearchParams(window.location.search).get("assessment") === "1";
-  if (requestType && assessmentRequested) {
-    requestType.value = "Free-breach-assessment";
+  if (requestType) {
+    const searchParams = new URLSearchParams(window.location.search);
+    const requestedType = searchParams.get("request");
+    const allowedTypes = [...requestType.options].map((option) => option.value);
+
+    if (requestedType && allowedTypes.includes(requestedType)) {
+      requestType.value = requestedType;
+    } else if (searchParams.get("assessment") === "1") {
+      requestType.value = "Free-breach-assessment";
+    }
   }
 
   if (contactForm && window.location.hash === "#contact") {
@@ -83,6 +90,24 @@
       firstContactField?.focus({ preventScroll: true });
     }, { once: true });
   }
+
+  document.querySelectorAll(".faq-list").forEach((list) => {
+    const items = [...list.querySelectorAll(".faq-item")];
+
+    items.forEach((item) => {
+      item.addEventListener("toggle", () => {
+        if (!item.open) {
+          return;
+        }
+
+        items.forEach((other) => {
+          if (other !== item) {
+            other.open = false;
+          }
+        });
+      });
+    });
+  });
 
   document.querySelectorAll("[data-endpoint-preview]").forEach((preview) => {
     const tabs = [...preview.querySelectorAll("[data-endpoint-tab]")];
@@ -159,8 +184,15 @@
     }
 
     event.preventDefault();
-    if (this.dataset.assessment && requestType) {
-      requestType.value = "Free-breach-assessment";
+    if (requestType) {
+      const requestedType = this.dataset.request;
+      const allowedTypes = [...requestType.options].map((option) => option.value);
+
+      if (requestedType && allowedTypes.includes(requestedType)) {
+        requestType.value = requestedType;
+      } else if (this.dataset.assessment) {
+        requestType.value = "Free-breach-assessment";
+      }
     }
     const navigationHeight = document.querySelector(".navigation")?.offsetHeight ?? 50;
     const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 650;

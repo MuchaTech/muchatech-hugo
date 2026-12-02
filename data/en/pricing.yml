@@ -8,13 +8,14 @@ pricing:
       price: R0
       unit: month
       services:
-        - M365-enabled office machine optimization
+        - M365 office machine optimization
         - Business email breach assessment
         - Privacy and anonymity status check
       button:
-        enable: false
-        label: "Signup"
-        link: "#"
+        enable: true
+        label: "Talk to us"
+        link: "#contact"
+        request: "Free-breach-assessment"
 
     # pricing table loop
     - name: Silver
@@ -24,11 +25,12 @@ pricing:
         - Basic Monitoring
         - 4-hour P1 response SLAs
         - 10 endpoints
-        - Scales with data ingestion (R0.50/GB)
+        - Data ingestion from R0.50/GB
       button:
-        enable: false
-        label: "Signup"
-        link: "#"
+        enable: true
+        label: "Talk to us"
+        link: "#contact"
+        request: "Product-inquiry"
 
     # pricing table loop
     - name: Gold
@@ -38,12 +40,13 @@ pricing:
         - Advanced Monitoring
         - 15-minute P1 response SLA
         - Maximum of 20 endpoints
-        - Scales with data ingestion (R2/GB)
+        - Data ingestion from R2/GB
         - Analyst Support
       button:
-        enable: false
-        label: "Signup"
-        link: "#"
+        enable: true
+        label: "Talk to us"
+        link: "#contact"
+        request: "Product-inquiry"
 
     # pricing table loop
     - name: Platinum
@@ -54,10 +57,11 @@ pricing:
         - 24/7 Response
         - 15-minute P1 response SLAs
         - 99.9% uptime guarantee
-        - Scales with endpoints (R500 per device)
+        - Endpoints from R500/device
         - Dark Web Monitoring
-        - One-off SIEM integration and customization setup fee (R20,000-R100,000)
+        - SIEM integration from R20,000
       button:
-        enable: false
-        label: "Signup"
-        link: "#"
+        enable: true
+        label: "Talk to us"
+        link: "#contact"
+        request: "Product-inquiry"

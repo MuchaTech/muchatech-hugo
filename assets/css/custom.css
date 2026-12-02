@@ -961,8 +961,14 @@ code {
     padding-bottom: 15px;
 }
 
-.pricing .row.justify-content-center > .col-lg-3 {
+.pricing .row.justify-content-center > .col-12 {
     display: flex;
+}
+
+@media (min-width: 1200px) {
+    .pricing .container {
+        max-width: 1300px;
+    }
 }
 
 .pricing .price-item {
@@ -998,7 +1004,7 @@ code {
 }
 
 .pricing .price-title {
-    padding: 1.75rem 0 1.25rem;
+    padding: 1.25rem 0 1rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     background: transparent;
 }
@@ -1027,14 +1033,14 @@ code {
     display: flex;
     flex: 1;
     flex-direction: column;
-    justify-content: space-evenly;
-    padding: 0.75rem 0 0;
+    justify-content: flex-start;
+    padding: 0.5rem 0 0;
 }
 
 .pricing .price-item li,
 .pricing .price-item li:nth-child(2n) {
     position: relative;
-    padding: 0.8rem 0 0.8rem 1.6rem;
+    padding: 0.6rem 0 0.6rem 1.5rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     background: transparent;
     color: #e4e8eb;
@@ -1055,6 +1061,32 @@ code {
     border-bottom: 0;
 }
 
+.pricing .price-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.pricing .price-footer a {
+    display: block;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid rgba(43, 233, 240, 0.45);
+    border-radius: 8px;
+    color: var(--muchatech-color-primary);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.pricing .price-footer a:hover,
+.pricing .price-footer a:focus {
+    border-color: var(--muchatech-color-primary);
+    background: rgba(43, 233, 240, 0.1);
+    color: var(--muchatech-color-primary);
+    text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .pricing .price-item {
         transition: none;
@@ -1062,6 +1094,10 @@ code {
 
     .pricing .price-item:hover {
         transform: none;
+    }
+
+    .pricing .price-footer a {
+        transition: none;
     }
 }
 /** Form response **/
