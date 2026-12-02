@@ -8,12 +8,8 @@ timeZone = "Africa/Johannesburg"
 pagination.pagerSize = 6 # see https://gohugo.io/extras/pagination/
 # post excerpt
 summaryLength = 15 # see https://gohugo.io/content-management/excerpts/
-# google analytics
-googleAnalytics = "G-VV11Q6E2W3" # example: UA-123456-78, for more info, read the article https://support.google.com/analytics/answer/1008080?hl=en
 # disqus short name
 disqusShortname = "" # we use disqus to show comments in blog posts . To install disqus please follow this tutorial https://portfolio.peter-baumgartner.net/2017/09/10/how-to-install-disqus-on-hugo/
-# disable language
-disableLanguages = ["fr"] #https://gohugo.io/content-management/multilingual/
 hasCJKLanguage = false #  If hasCJKLanguage true, auto-detect Chinese/Japanese/Korean Languages in the content. see: https://gohugo.io/getting-started/configuration/#hascjklanguage
 
 ############################# Build ##############################
@@ -99,6 +95,7 @@ logo = "images/V1-contrast.webp"
 # Meta data
 description = "Unlock Secure Ops: Cybersecurity + Automation Mastery Company."
 author = "Motape Oswald Langa"
+og_image = "images/backgrounds/mike-kononov.jpg"
 # Google Analytics
 google_analytics_id = "G-VV11Q6E2W3"
 # post share
@@ -112,7 +109,7 @@ preloader = ""
 # cookies
 [params.cookies]
 enable = true
-expire_days = 2
+expire_days = 180
 
 # google map
 [params.map]

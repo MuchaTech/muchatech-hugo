@@ -182,7 +182,29 @@
   }
 
   const cookieBox = document.getElementById("js-cookie-box");
-  const cookieButton = document.getElementById("js-cookie-button");
+  const cookieAccept = document.getElementById("js-cookie-accept");
+  const cookieDecline = document.getElementById("js-cookie-decline");
+  const cookieSettings = document.getElementById("js-cookie-settings");
+
+  const loadAnalytics = () => {
+    if (typeof window.muchatechLoadAnalytics === "function") {
+      window.muchatechLoadAnalytics();
+    }
+  };
+
+  const readCookie = (name) => {
+    const prefix = `${name}=`;
+    const entry = document.cookie.split("; ").find((cookie) => cookie.startsWith(prefix));
+    return entry ? entry.slice(prefix.length) : null;
+  };
+
+  const writeCookie = (value, days) => {
+    const expiresPart = days > 0
+      ? `expires=${new Date(Date.now() + days * 86400000).toUTCString()}; `
+      : "expires=Thu, 01 Jan 1970 00:00:00 GMT; ";
+    document.cookie = `cookie-box=${value}; ${expiresPart}path=/; SameSite=Lax`;
+  };
+
   const updateCookieOffset = () => {
     if (!cookieBox) {
       return;
@@ -190,17 +212,59 @@
     const offset = cookieBox.classList.contains("cookie-box-hide") ? 0 : cookieBox.offsetHeight + 12;
     document.documentElement.style.setProperty("--cookie-offset", `${offset}px`);
   };
-  const cookieAccepted = document.cookie.split("; ").some((cookie) => cookie.startsWith("cookie-box="));
-  if (cookieBox && cookieButton && !cookieAccepted) {
-    const expireDays = Number(cookieBox.dataset.expireDays);
+
+  const showCookieBox = () => {
+    if (!cookieBox) {
+      return;
+    }
     cookieBox.classList.remove("cookie-box-hide");
     updateCookieOffset();
+  };
+
+  const hideCookieBox = () => {
+    if (!cookieBox) {
+      return;
+    }
+    cookieBox.classList.add("cookie-box-hide");
+    updateCookieOffset();
+  };
+
+  if (cookieBox) {
+    const expireDays = Number(cookieBox.dataset.expireDays) || 0;
+    const consent = readCookie("cookie-box");
+
+    if (consent === "accepted") {
+      loadAnalytics();
+    } else if (consent !== "rejected") {
+      // Missing or legacy value: ask again. The old "true" value was not
+      // analytics consent because that banner did not disclose analytics.
+      showCookieBox();
+    }
+
     window.addEventListener("resize", updateCookieOffset, { passive: true });
-    cookieButton.addEventListener("click", () => {
-      const expires = new Date(Date.now() + expireDays * 86400000).toUTCString();
-      document.cookie = `cookie-box=true; expires=${expires}; path=/; SameSite=Lax`;
-      cookieBox.classList.add("cookie-box-hide");
-      updateCookieOffset();
+
+    if (cookieAccept) {
+      cookieAccept.addEventListener("click", () => {
+        writeCookie("accepted", expireDays);
+        loadAnalytics();
+        hideCookieBox();
+      });
+    }
+
+    if (cookieDecline) {
+      cookieDecline.addEventListener("click", () => {
+        writeCookie("rejected", expireDays);
+        hideCookieBox();
+      });
+    }
+  }
+
+  if (cookieSettings) {
+    cookieSettings.addEventListener("click", (event) => {
+      event.preventDefault();
+      writeCookie("", 0);
+      // Reload so any analytics already loaded during this visit stop running.
+      window.location.reload();
     });
   }
 })();

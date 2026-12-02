@@ -1,7 +1,7 @@
 ################################### Languages #####################################
-# Single source of truth for language configuration. Do not repeat these
-# [Languages.*] blocks in hugo.toml — duplicate keys there are silently
-# overridden by this file, which is how the footer copyright drifted before.
+# The site is English-only. If a second language is added, define its block here
+# and create a matching content directory. Do not repeat [Languages.*] blocks in
+# hugo.toml — duplicate keys there are silently overridden by this file.
 
 ################################### English language #####################################
 [en]
@@ -11,14 +11,4 @@ contentDir = "content/english"
 weight = 1
 [en.params]
 home = "Home"
-copyright = "Copyright &copy; 2020-2026 All rights reserved."
-
-################################### French language #####################################
-[fr]
-languageName = "Fr"
-languageCode = "fr-fr"
-contentDir = "content/french"
-weight = 2
-[fr.params]
-home = "Accueil"
 copyright = "Copyright &copy; 2020-2026 All rights reserved."

@@ -3979,8 +3979,22 @@ fieldset {
     text-decoration: none;
 }
 
+.legal-links button {
+    display: inline-block;
+    margin: 0;
+    padding: 0.35rem 0.25rem;
+    border: 0;
+    background: none;
+    color: #8b969f;
+    font: inherit;
+    line-height: inherit;
+    cursor: pointer;
+}
+
 .legal-links a:hover,
-.legal-links a:focus-visible {
+.legal-links a:focus-visible,
+.legal-links button:hover,
+.legal-links button:focus-visible {
     color: var(--muchatech-color-primary);
     text-decoration: underline;
 }
@@ -3992,6 +4006,17 @@ fieldset {
 .cookie-box a {
     color: var(--muchatech-color-primary);
     text-decoration: underline;
+}
+
+.cookie-box-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.cookie-box-actions .btn {
+    margin: 0;
 }
 
 @media (max-width: 575px) {

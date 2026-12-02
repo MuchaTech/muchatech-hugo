@@ -1,29 +1,57 @@
-{{ if and .IsPage (in (slice "blog" "services") .Section) }}
-  {{ $imagePath := .Params.image | default .Params.image_webp }}
-  {{ $image := resources.Get $imagePath }}
-  {{ if not $image }}
-    {{ with .Resources.GetMatch $imagePath }}
-      {{ $image = . }}
-    {{ end }}
-  {{ end }}
-  {{ if $image }}
-    {{ $width := $image.Width }}
-    {{ if gt $width 1200 }}
-      {{ $width = 1200 }}
-    {{ end }}
-    {{ $image = $image.Resize (printf "%dx q85 jpg" $width) }}
-    <meta property="og:image" content="{{ $image.Permalink }}">
-    <meta property="og:image:width" content="{{ $image.Width }}">
-    <meta property="og:image:height" content="{{ $image.Height }}">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="{{ $image.Permalink }}">
-  {{ else }}
-    {{ errorf "Social preview image %q was not found in assets or page resources for %s" $imagePath .File.Path }}
-  {{ end }}
-  <meta property="og:type" content="{{ if eq .Section "blog" }}article{{ else }}website{{ end }}">
-  <meta property="og:title" content="{{ .Title }}">
-  <meta property="og:description" content="{{ .Description | default .Summary | plainify | htmlEscape }}">
-  <meta property="og:url" content="{{ .Permalink }}">
-  <meta name="twitter:title" content="{{ .Title }}">
-  <meta name="twitter:description" content="{{ .Description | default .Summary | plainify | htmlEscape }}">
-{{ end }}
+{{- $description := .Description | default .Summary | default site.Params.description | plainify | htmlEscape -}}
+{{- $ogType := "website" -}}
+{{- if and .IsPage (eq .Section "blog") -}}{{- $ogType = "article" -}}{{- end -}}
+
+{{- /* Resolve a preview image: page image, hero image, then the site default. */ -}}
+{{- $imagePath := "" -}}
+{{- with .Params.image }}{{ $imagePath = . }}{{ end -}}
+{{- if not $imagePath }}{{ with .Params.image_webp }}{{ $imagePath = . }}{{ end }}{{ end -}}
+{{- if not $imagePath }}{{ with .Params.hero }}{{ with .image }}{{ $imagePath = . }}{{ end }}{{ end }}{{ end -}}
+{{- if not $imagePath }}{{ with .Params.hero }}{{ with .image_webp }}{{ $imagePath = . }}{{ end }}{{ end }}{{ end -}}
+{{- if not $imagePath }}{{ with site.Params.og_image }}{{ $imagePath = . }}{{ end }}{{ end -}}
+
+{{- $imageURL := "" -}}
+{{- $imageWidth := 0 -}}
+{{- $imageHeight := 0 -}}
+{{- with $imagePath -}}
+  {{- $image := resources.Get . -}}
+  {{- if not $image -}}
+    {{- with $.Resources.GetMatch . }}{{ $image = . }}{{ end -}}
+  {{- end -}}
+  {{- if $image -}}
+    {{- $width := $image.Width -}}
+    {{- if gt $width 1200 }}{{ $width = 1200 }}{{ end -}}
+    {{- $image = $image.Resize (printf "%dx q85 jpg" $width) -}}
+    {{- $imageURL = $image.Permalink -}}
+    {{- $imageWidth = $image.Width -}}
+    {{- $imageHeight = $image.Height -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $imageURL -}}
+  {{- with site.Params.logo }}{{ $imageURL = . | absURL }}{{ end -}}
+{{- end -}}
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:type" content="{{ $ogType }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{- with $imageURL }}
+<meta property="og:image" content="{{ . }}">
+<meta property="og:image:alt" content="{{ $.Title }}">
+{{- if gt $imageWidth 0 }}
+<meta property="og:image:width" content="{{ $imageWidth }}">
+<meta property="og:image:height" content="{{ $imageHeight }}">
+{{- end }}
+<meta name="twitter:card" content="{{ if gt $imageWidth 0 }}summary_large_image{{ else }}summary{{ end }}">
+<meta name="twitter:image" content="{{ . }}">
+<meta name="twitter:image:alt" content="{{ $.Title }}">
+{{- end }}
+<meta name="twitter:title" content="{{ .Title }}">
+<meta name="twitter:description" content="{{ $description }}">
+{{- if and .IsPage (eq .Section "blog") }}
+<meta property="article:published_time" content="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- if not .Lastmod.IsZero }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+{{- end }}

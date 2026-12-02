@@ -1,10 +1,11 @@
 <head>
 	<meta charset="utf-8">
-	<title>{{ .Title }}</title>
+	<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
 
 	{{ "<!-- mobile responsive meta -->" | safeHTML }}
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with site.Params.description }}{{ . }}{{ end }}{{ end }}">
+	<link rel="canonical" href="{{ .Permalink }}">
 	{{ with site.Params.author }}
 	<meta name="author" content="{{ . }}">{{ end }}
 	{{ partial "social-meta.html" . }}
@@ -45,22 +46,44 @@
 	<link rel="shortcut icon" href="{{ `images/favicon.png` | absURL }}" type="image/x-icon">
 	<link rel="icon" href="{{ `images/favicon.png` | absURL }}" type="image/x-icon">
 
-	{{ with site.Params.google_analytics_id }}
-	{{ "<!-- Global Site Tag (gtag.js) - Google Analytics -->" | safeHTML }}
+	{{ "<!-- Analytics loader: consent-gated, called by site.js after opt-in -->" | safeHTML }}
 	<script>
-	  window.dataLayer = window.dataLayer || [];
-	  function gtag(){dataLayer.push(arguments);}
-	  gtag('js', new Date());
-	  gtag('config', '{{ . }}');
-	  var analyticsScript = document.createElement('script');
-	  analyticsScript.async = true;
-	  analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id={{ . }}';
-	  if ('requestIdleCallback' in window) {
-	    window.requestIdleCallback(function () { document.head.appendChild(analyticsScript); }, { timeout: 2000 });
-	  } else {
-	    window.addEventListener('load', function () { window.setTimeout(function () { document.head.appendChild(analyticsScript); }, 1000); }, { once: true });
-	  }
+	  (function () {
+	    var loaded = false;
+	    window.muchatechLoadAnalytics = function () {
+	      if (loaded) {
+	        return;
+	      }
+	      loaded = true;
+
+	      {{ with site.Params.google_analytics_id }}
+	      window.dataLayer = window.dataLayer || [];
+	      function gtag() { window.dataLayer.push(arguments); }
+	      gtag('js', new Date());
+	      gtag('config', '{{ . }}');
+
+	      var gaScript = document.createElement('script');
+	      gaScript.async = true;
+	      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id={{ . }}';
+	      document.head.appendChild(gaScript);
+	      {{ end }}
+
+	      {{ if hugo.IsProduction }}
+	      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+	      window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+
+	      var insightsScript = document.createElement('script');
+	      insightsScript.defer = true;
+	      insightsScript.src = '/_vercel/insights/script.js';
+	      document.head.appendChild(insightsScript);
+
+	      var speedScript = document.createElement('script');
+	      speedScript.defer = true;
+	      speedScript.src = '/_vercel/speed-insights/script.js';
+	      document.head.appendChild(speedScript);
+	      {{ end }}
+	    };
+	  })();
 	</script>
-	{{ end }}
 
 </head>

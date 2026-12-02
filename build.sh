@@ -60,6 +60,14 @@ main() {
     git fetch --unshallow
   fi
 
+  # The theme is a git submodule. Vercel clones submodules for GitHub projects,
+  # but fail early with a clear message if it is missing.
+  echo "Theme: $(git submodule status themes/meghna-hugo)"
+  if [ ! -f themes/meghna-hugo/theme.toml ]; then
+    echo "The theme submodule is missing. Run: git submodule update --init --recursive" >&2
+    exit 1
+  fi
+
   # Build the site
   echo "Building the site"
   hugo --gc --minify --cleanDestinationDir --baseURL "https://${VERCEL_PROJECT_PRODUCTION_URL}"

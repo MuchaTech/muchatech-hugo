@@ -19,6 +19,7 @@
             <li><a href="{{ `privacy/` | relLangURL }}">Privacy</a></li>
             <li><a href="{{ `terms/` | relLangURL }}">Terms</a></li>
             <li><a href="{{ `cookies/` | relLangURL }}">Cookies</a></li>
+            <li><button type="button" id="js-cookie-settings">Cookie settings</button></li>
           </ul>
         </div>
       </div>
@@ -42,8 +43,11 @@
 
 {{ if site.Params.cookies.enable }}
 <div id="js-cookie-box" class="cookie-box cookie-box-hide" data-expire-days="{{ site.Params.cookies.expire_days }}">
-  <p>We use a cookie to remember your choice, and analytics cookies to understand how the site is used. Read our <a href="{{ `cookies/` | relLangURL }}">cookie policy</a>.</p>
-  <span id="js-cookie-button" class="btn btn-transparent">I Accept</span>
+  <p>We use a preference cookie to remember your choice. With your consent we also load Google Analytics and Vercel Analytics to understand how the site is used. Read our <a href="{{ `cookies/` | relLangURL }}">cookie policy</a>.</p>
+  <div class="cookie-box-actions">
+    <button type="button" id="js-cookie-accept" class="btn btn-transparent">Accept analytics</button>
+    <button type="button" id="js-cookie-decline" class="btn btn-transparent">Decline</button>
+  </div>
 </div>
 {{ end }}
 
