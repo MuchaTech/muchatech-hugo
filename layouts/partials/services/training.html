@@ -3,10 +3,10 @@
 {{ if $data.training.training.enable}}
 {{ with $data.training.training}}
 {{"<!-- detailed service -->" | safeHTML}}
-<section class="section section-bg about-2 padding-0" id="security-training">
+<section class="section section-bg about-2 padding-0 mb-4" id="security-training">
 	<div class="container-fluid">
 		<div class="row">
-			<div class="col-lg-6 padding-0 lozad" {{ partial "bg-image.html" (dict "Src" .image_webp "Size" "1400x q75" "Position" "top center" "MinHeight" "400px" "Lazy" true) | safeHTMLAttr }}>
+			<div class="col-lg-6 padding-0 lozad" {{ partial "bg-image.html" (dict "Src" .image_webp "Size" "1400x q75" "Perspective" "contain" "Position" "top center" "MinHeight" "400px" "Lazy" true) | safeHTMLAttr }}>
 			</div>
 			<div class="col-lg-6">
 				<div class="content-block">

@@ -3,7 +3,7 @@
 {{ if $data.research_development.research_development.enable}}
 {{ with $data.research_development.research_development}}
 {{"<!-- detailed service -->" | safeHTML}}
-<section class="section section-bg about-2 padding-0" id="research-development">
+<section class="section section-bg about-2 padding-0 mb-4" id="research-development">
 	<div class="container-fluid">
 		<div class="row">
 			<div class="col-lg-6 padding-0 lozad" {{ partial "bg-image.html" (dict "Src" .image_webp "Size" "1400x q75" "Position" "top center" "MinHeight" "400px" "Lazy" true) | safeHTMLAttr }}>

@@ -3586,6 +3586,22 @@ fieldset {
     }
 }
 
+/* The homepage training panel uses a text-heavy artwork, so it cannot be
+   cropped like the photo panels. Fill the leftover column space with the
+   artwork's own dark base so the panel still reads as full-height. */
+#security-training .lozad[data-background-image] {
+    background-color: #12181c;
+}
+
+@media (max-width: 991px) {
+    #security-training .lozad[data-background-image] {
+        min-height: 0 !important;
+        aspect-ratio: 1200 / 1000;
+        background-size: 100% auto !important;
+        background-position: top center !important;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .audience-card,
     .included-card,
